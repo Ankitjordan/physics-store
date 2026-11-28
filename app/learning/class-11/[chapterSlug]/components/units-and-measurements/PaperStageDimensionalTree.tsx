@@ -216,7 +216,7 @@ export default function PaperStageDimensionalTree() {
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
-      scope.project.draw(ctx, new scope.Matrix(), 1, scope.view);
+      (scope.project as unknown as { draw: (ctx: CanvasRenderingContext2D, matrix: paper.Matrix, pixelRatio: number, view: paper.View) => void }).draw(ctx, new scope.Matrix(), 1, scope.view);
       ctx.restore();
     }
 

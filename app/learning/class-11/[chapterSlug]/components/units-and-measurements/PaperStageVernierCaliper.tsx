@@ -373,7 +373,7 @@ export default function PaperStageVernierCaliper() {
   }, [drawCaliper]);
 
   // DRAG INTERACTION HANDLERS (Direct Mouse & Touch)
-  const getCanvasX = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>): number => {
+  const getCanvasX = (e: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>): number => {
     const canvas = canvasRef.current;
     if (!canvas) return 0;
     const rect = canvas.getBoundingClientRect();
@@ -393,7 +393,7 @@ export default function PaperStageVernierCaliper() {
     setObjectThickness(parseFloat(clamped.toFixed(1)));
   };
 
-  const handlePointerDown = (e: React.MouseEvent<HTMLCanvasElement> | React.TouchEvent<HTMLCanvasElement>) => {
+  const handlePointerDown = (e: React.MouseEvent<HTMLElement> | React.TouchEvent<HTMLElement>) => {
     isDraggingRef.current = true;
     setIsDragging(true);
     const canvasX = getCanvasX(e);

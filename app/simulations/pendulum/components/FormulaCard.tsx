@@ -19,7 +19,7 @@ export default function PendulumFormulaCard() {
         </div>
       </div>
       <div className="mt-3 pt-2 border-t border-zinc-200 text-[10px] text-zinc-600 leading-normal">
-        <span className="font-bold text-zinc-800">Small Angle Rule:</span> $T = 2\pi\sqrt{L/g}$ holds accurately only when $\sin\theta \approx \theta$ (i.e. $\theta &lt; 15^\circ$). Beyond this, the period increases with initial amplitude $\theta_0$.
+        <span className="font-bold text-zinc-800">Small Angle Rule:</span> T = 2π√(L / g) holds accurately only when sin θ ≈ θ (i.e. θ &lt; 15°). Beyond this, the period increases with initial amplitude θ₀.
       </div>
     </div>
   );

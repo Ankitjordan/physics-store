@@ -123,6 +123,7 @@ import {
   type Effect,
   type Geometry,
   type Gpu,
+  type ShaderSource,
   type Surface,
   type Target,
   type Texture,
@@ -357,7 +358,10 @@ export function supportsHtmlInCanvas(): boolean {
 }
 
 export function supportsWebGPU(): boolean {
-  return typeof navigator !== "undefined" && Boolean(navigator.gpu);
+  return (
+    typeof navigator !== "undefined" &&
+    Boolean((navigator as Navigator & { gpu?: unknown }).gpu)
+  );
 }
 
 let sharedGpu: Promise<Gpu> | null = null;
@@ -450,6 +454,7 @@ export function createPeel(
     ) {
       contentTexture?.destroy();
       contentTexture = gpu!.device.createTexture({
+        kind: "2d",
         size: [w, h],
         format: "rgba8unorm",
         usage: ["texture_binding", "copy_dst", "render_attachment"],
@@ -704,14 +709,14 @@ export function createPeel(
         addressModeV: "clamp-to-edge",
       });
       sheetDraw = draw(gpu, {
-        shader: SHEET_SHADER,
+        shader: SHEET_SHADER as unknown as ShaderSource,
         geometry: sheetGeometry,
         blend: "premultiplied",
         depth: { compare: "less-equal", write: true },
         set: { uSampler: linear, uContent: ensureContentTexture() },
         label: "peel.sheet",
       });
-      compositeFx = effect(gpu, COMPOSITE_SHADER, {
+      compositeFx = effect(gpu, COMPOSITE_SHADER as unknown as ShaderSource, {
         blend: "premultiplied",
         set: { uSampler: linear, uScene: scene },
         label: "peel.composite",
