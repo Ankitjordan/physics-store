@@ -1,26 +1,87 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --canvas-bg: #ffffff;
+  --surface: #ffffff;
+  --border: #18181b;
+  --text-primary: #18181b;
+  --text-muted: #71717a;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #18181b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* =========================================================================
+   Hardware-Accelerated 3D Book Folio Page Transitions
+   ========================================================================= */
+
+@keyframes folioNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) translateX(45px) rotateY(4deg) scale(0.98);
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1600px) translateX(0px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes folioPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1600px) translateX(-45px) rotateY(-4deg) scale(0.98);
+  }
+  40% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1600px) translateX(0px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-folio-next {
+  animation: folioNext 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  will-change: transform, opacity;
+}
+
+.animate-folio-prev {
+  animation: folioPrev 340ms cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  will-change: transform, opacity;
+}
+
+/* =========================================================================
+   Custom Neoclassical Scrollbar for Curriculum Sidebar
+   ========================================================================= */
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #71717a #f4f4f5;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f4f4f5;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #71717a;
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #18181b;
 }

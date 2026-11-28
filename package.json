@@ -3,21 +3,28 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/build-tailwind.js && next dev",
+    "build:css": "node scripts/build-tailwind.js",
+    "build": "node scripts/build-tailwind.js && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "gsap": "^3.15.0",
+    "matter-js": "^0.20.0",
     "next": "16.4.4",
+    "paper": "^0.17.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "roughjs": "^4.6.6",
+    "vgpu": "^0.6.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@webgpu/types": "^0.1.74",
     "eslint": "^9",
     "eslint-config-next": "16.4.4",
     "tailwindcss": "^4",
